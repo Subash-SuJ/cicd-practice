@@ -4,5 +4,6 @@ jobs:
     say-hi:
         runs-on: ubuntu-latest
         steps:
+            - uses: actions/checkout@v4
             - run: echo "hello from the runner"
             - run: ls -la
