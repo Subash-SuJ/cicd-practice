@@ -18,6 +18,7 @@ jobs:
             - if: github.event_name == 'workflow_dispatch'
               run: echo "you clicked the button"
     second-job:
+        needs: say-hi
         runs-on: ubuntu-latest
         steps:
             - run: echo "Hi I am your second Job"
