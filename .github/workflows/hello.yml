@@ -17,7 +17,11 @@ jobs:
             - run: python3 vanakkamdamapla.py
             - if: github.event_name == 'workflow_dispatch'
               run: echo "you clicked the button"
-            - run: cat missing.txt
+            - run: echo "Hi this is a file to be created as artifact" > buildfile.txt
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: my-artifact
+                  path: buildfile.txt
     second-job:
         needs: say-hi
         runs-on: ubuntu-latest
