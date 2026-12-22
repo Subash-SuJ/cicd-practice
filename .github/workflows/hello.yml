@@ -15,3 +15,5 @@ jobs:
                   python-version: "3.12"
             - run: python3 --version
             - run: python3 vanakkamdamapla.py
+            - if: github.event_name == 'workflow_dispatch'
+              run: echo "you clicked the button"
