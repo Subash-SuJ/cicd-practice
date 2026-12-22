@@ -27,3 +27,8 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - run: echo "Hi I am your second Job"
+            - uses: actions/download-artifact@v4
+              with:
+                  name: my-artifact
+            - run: echo "Printing the file contents from previous JOB"
+            - run: cat buildfile.txt
