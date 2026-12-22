@@ -24,6 +24,7 @@ jobs:
               with:
                   name: my-artifact
                   path: buildfile.txt
+            - run: echo ${{secrets.MY_SECRET}}
     second-job:
         needs: say-hi
         runs-on: ubuntu-latest
