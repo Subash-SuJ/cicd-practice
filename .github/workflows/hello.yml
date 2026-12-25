@@ -43,3 +43,9 @@ jobs:
                   name: my-artifact
             - run: echo "Printing the file contents from previous JOB"
             - run: cat buildfile.txt
+    deploy:
+        needs: call-tests
+        runs-on: ubuntu-latest
+        environment: prod
+        steps:
+            - run: echo "deploying to prod"
