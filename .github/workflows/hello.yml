@@ -24,7 +24,12 @@ jobs:
                   path: buildfile.txt
 
     call-tests:
+        strategy:
+            matrix:
+                python-version: ["3.11", "3.12", "3.13"]
         uses: ./.github/workflows/test.yml
+        with:
+            python-version: ${{matrix.python-version}}
 
     second-job:
         needs: say-hi
