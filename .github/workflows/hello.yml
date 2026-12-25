@@ -45,6 +45,8 @@ jobs:
             - run: cat buildfile.txt
     permissions-demo:
         runs-on: ubuntu-latest
+        permissions:
+            issues: write
         steps:
             - run: gh issue create --repo ${{ github.repository }} --title "test from actions" --body "hello"
               env:
