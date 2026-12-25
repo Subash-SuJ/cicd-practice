@@ -43,9 +43,15 @@ jobs:
                   name: my-artifact
             - run: echo "Printing the file contents from previous JOB"
             - run: cat buildfile.txt
-    deploy:
+    deploy-dev:
         needs: call-tests
+        runs-on: ubuntu-latest
+        environment: dev
+        steps:
+            - run: echo "deploying to ${{ vars.TARGET_WORKSPACE }}"
+    deploy-prod:
+        needs: deploy-dev
         runs-on: ubuntu-latest
         environment: prod
         steps:
-            - run: echo "deploying to prod"
+            - run: echo "deploying to ${{ vars.TARGET_WORKSPACE }}"
