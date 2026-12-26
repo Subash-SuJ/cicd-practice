@@ -28,3 +28,8 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - run: echo "Hi I am from runner 2"
+            - uses: actions/download-artifact@v4
+              with:
+                  name: myartifactnameisnotgivenyet
+            - run: cat sample.txt
+            - run: ls -la
