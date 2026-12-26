@@ -1,0 +1,8 @@
+name: teachingsedhu
+on: push
+jobs:
+    jobnameyettogiven:
+        runs-on: ubuntu-latest
+        steps:
+            - run: ls -la
+            - run: python3 vanakkamdamapla.py
