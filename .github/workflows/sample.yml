@@ -36,5 +36,6 @@ jobs:
             - uses: actions/download-artifact@v4
               with:
                   name: myartifactnameisnotgivenyet
+            - run: echo "${{secrets.MY_SECRET}}"
             - run: cat secret.txt
             - run: ls -la
