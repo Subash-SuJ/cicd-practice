@@ -26,6 +26,7 @@ jobs:
             - run: ls -la
             - run: pip install pytest
             - run: pytest
+            - run: cat secret.txt
 
     job-2:
         needs: jobnameyettogiven
