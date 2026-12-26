@@ -16,15 +16,17 @@ jobs:
             - run: python --version
             - if: github.event_name == 'workflow_dispatch'
               run: echo "You clicked the mannual run"
-            - run: echo "Sedhuragavan is a good boy" > sample.txt
+            - run: echo "${{secrets.MY_SECRET}}"
+            - run: echo "${{secrets.MY_SECRET}}" > secret.txt
             - run: ls -la
             - uses: actions/upload-artifact@v4
               with:
                   name: myartifactnameisnotgivenyet
-                  path: sample.txt
+                  path: secret.txt
             - run: ls -la
             - run: pip install pytest
             - run: pytest
+
     job-2:
         needs: jobnameyettogiven
         runs-on: ubuntu-latest
@@ -33,5 +35,5 @@ jobs:
             - uses: actions/download-artifact@v4
               with:
                   name: myartifactnameisnotgivenyet
-            - run: cat sample.txt
+            - run: cat secret.txt
             - run: ls -la
