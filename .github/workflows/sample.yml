@@ -36,6 +36,10 @@ jobs:
             - uses: actions/download-artifact@v4
               with:
                   name: myartifactnameisnotgivenyet
-            - run: echo "${{secrets.MY_SECRET}}"
             - run: cat secret.txt
             - run: ls -la
+    job-3:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                python-version: ["3.11", "3.12", "3.13"]
