@@ -17,6 +17,7 @@ jobs:
             - if: github.event_name == 'workflow_dispatch'
               run: echo "You clicked the mannual run"
     job-2:
+        needs: jobnameyettogiven
         runs-on: ubuntu-latest
         steps:
             - run: echo "Hi I am from runner 2"
