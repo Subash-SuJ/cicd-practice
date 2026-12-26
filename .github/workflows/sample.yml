@@ -1,5 +1,7 @@
 name: teachingsedhu
-on: push
+on:
+    push:
+    workflow_dispatch:
 jobs:
     jobnameyettogiven:
         runs-on: ubuntu-latest
