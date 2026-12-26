@@ -16,6 +16,13 @@ jobs:
             - run: python --version
             - if: github.event_name == 'workflow_dispatch'
               run: echo "You clicked the mannual run"
+            - run: echo "Sedhuragavan is a good boy" > sample.txt
+            - run: ls -la
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: myartifactnameisnotgivenyet
+                  path: sample.txt
+            - run: ls -la
     job-2:
         needs: jobnameyettogiven
         runs-on: ubuntu-latest
