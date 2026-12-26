@@ -23,6 +23,8 @@ jobs:
                   name: myartifactnameisnotgivenyet
                   path: sample.txt
             - run: ls -la
+            - run: pip install pytest
+            - run: pytest
     job-2:
         needs: jobnameyettogiven
         runs-on: ubuntu-latest
