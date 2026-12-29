@@ -1,4 +1,4 @@
 # cicd-practice
 Learning CICD Practice
 branching strategies
-Enabled the Rulesets
+Enabled the Rulesets step28
