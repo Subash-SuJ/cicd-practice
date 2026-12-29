@@ -1,0 +1,10 @@
+name: nightly
+on:
+    schedule:
+        - cron: "30 18 * * *"
+    workflow_dispatch:
+jobs:
+    nightly-check:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "nightly run, triggered by ${{ github.event_name }}"
