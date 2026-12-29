@@ -7,4 +7,4 @@ jobs:
     nightly-check:
         runs-on: ubuntu-latest
         steps:
-            - run: echo "nightly run, triggered by ${{ github.event_name }}"
+            - run: echo "nightly run workflow, triggered by ${{ github.event_name }}"
