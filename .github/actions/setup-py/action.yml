@@ -1,0 +1,14 @@
+name: setup-py
+description: This workflow will setup the python and our required libs
+inputs:
+    python-version:
+        required: true
+runs:
+    using: composite
+    steps:
+        - uses: actions/setup-python@v5
+          with:
+              python-version: ${{inputs.python-version}}
+              cache: pip
+        - run: pip install -r requirements.txt
+          shell: bash
